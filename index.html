@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>เรทผ่อนร้านแอปเปิ้ลอาร์ม เพชรบุรี</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg:        #0a0a0a;
+    --surface:   #141414;
+    --surface2:  #1e1e1e;
+    --surface3:  #2a2a2a;
+    --gold:      #c9a84c;
+    --gold2:     #e8c97a;
+    --gold3:     #f5e0a0;
+    --gold-dim:  #c9a84c44;
+    --text:      #ffffff;
+    --text2:     rgba(255,255,255,0.6);
+    --text3:     rgba(255,255,255,0.25);
+    --separator: rgba(201,168,76,0.15);
+    --radius:    18px;
+    --radius-sm: 12px;
+  }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 48px;
+    background-image: radial-gradient(ellipse at 50% 0%, #c9a84c0d 0%, transparent 70%);
+  }
+
+  .header {
+    width: 100%;
+    max-width: 430px;
+    padding: 52px 24px 20px;
+    text-align: center;
+  }
+
+  .logo-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+
+  .logo-box {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #c9a84c, #f5e0a0, #c9a84c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: #0a0a0a;
+    letter-spacing: -1px;
+    box-shadow: 0 4px 24px #c9a84c55;
+  }
+
+  .header-tag {
+    font-size: 12px; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-size: 26px; font-weight: 800; line-height: 1.2;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3), var(--gold2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 4px;
+  }
+
+  .header-sub { font-size: 14px; color: var(--text2); }
+
+  .gold-line {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto 0; border-radius: 2px;
+  }
+
+  .card {
+    width: calc(100% - 32px); max-width: 398px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--separator);
+    overflow: hidden; margin: 16px auto 0;
+    box-shadow: 0 2px 32px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(201,168,76,0.1);
+  }
+
+  .input-section { padding: 22px 18px; }
+
+  .input-label {
+    font-size: 12px; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 8px; padding-left: 2px;
+  }
+
+  .input-wrap {
+    background: var(--surface2); border-radius: var(--radius-sm);
+    display: flex; align-items: center;
+    border: 1.5px solid var(--separator);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-dim);
+  }
+
+  .input-prefix { padding: 0 0 0 16px; font-size: 22px; font-weight: 300; color: var(--gold); }
+
+  .price-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--text); font-size: 26px; font-weight: 700;
+    font-family: 'Sarabun', sans-serif; padding: 15px 16px 15px 8px;
+    width: 100%; letter-spacing: -0.5px;
+  }
+
+  .price-input::placeholder { color: var(--text3); font-weight: 400; font-size: 18px; }
+
+  .down-label {
+    font-size: 12px; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 16px 0 8px; padding-left: 2px;
+  }
+
+  .down-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .down-scroll::-webkit-scrollbar { display: none; }
+
+  .down-chip {
+    flex-shrink: 0; padding: 9px 16px;
+    background: var(--surface2); border: 1.5px solid var(--separator);
+    border-radius: 20px; color: var(--text2); font-size: 14px;
+    font-weight: 600; font-family: 'Sarabun', sans-serif;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+
+  .down-chip.active {
+    background: linear-gradient(135deg, #c9a84c, #e8c97a);
+    border-color: var(--gold2); color: #0a0a0a;
+    box-shadow: 0 2px 12px #c9a84c55;
+  }
+
+  .btn-calc {
+    width: 100%; padding: 17px;
+    background: linear-gradient(135deg, #c9a84c, #e8c97a, #c9a84c);
+    color: #0a0a0a; font-size: 16px; font-weight: 700;
+    font-family: 'Sarabun', sans-serif; border: none;
+    border-radius: var(--radius-sm); cursor: pointer; margin-top: 18px;
+    transition: opacity 0.15s, transform 0.1s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 20px #c9a84c44;
+  }
+
+  .btn-calc:active { opacity: 0.85; transform: scale(0.98); }
+
+  .loader {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(0,0,0,0.25); border-top-color: #0a0a0a;
+    border-radius: 50%; animation: spin 0.7s linear infinite; display: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #result-section {
+    display: none; animation: fadeUp 0.4s ease;
+    width: calc(100% - 32px); max-width: 398px; margin: 0 auto;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .summary-card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--separator); overflow: hidden;
+    margin-top: 12px; box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .summary-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 18px; border-bottom: 1px solid var(--separator);
+  }
+
+  .summary-row:last-child { border-bottom: none; }
+
+  .summary-label { font-size: 14px; color: var(--text2); font-weight: 400; }
+
+  .summary-value { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+
+  .summary-value.gold-val {
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .section-header {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 0.1em; padding: 18px 2px 8px;
+  }
+
+  .table-card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--separator); overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .table-head {
+    display: flex; padding: 11px 18px;
+    border-bottom: 1px solid var(--separator); background: var(--surface2);
+  }
+
+  .th {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 0.08em; flex: 1; text-align: right;
+  }
+
+  .th:first-child { text-align: left; flex: 0.8; }
+
+  .table-row {
+    display: flex; align-items: center; padding: 15px 18px;
+    border-bottom: 1px solid var(--separator); transition: background 0.15s;
+  }
+
+  .table-row:last-child { border-bottom: none; }
+  .table-row:active { background: var(--surface2); }
+
+  .td { flex: 1; text-align: right; }
+  .td:first-child { text-align: left; flex: 0.8; }
+
+  .td-month { font-size: 16px; font-weight: 600; color: var(--text); }
+  .td-month span { font-size: 12px; font-weight: 400; color: var(--text2); margin-left: 2px; }
+
+  .td-payment {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .btn-save {
+    width: 100%; padding: 17px;
+    background: var(--surface2); color: var(--gold2);
+    font-size: 16px; font-weight: 700; font-family: 'Sarabun', sans-serif;
+    border: 1.5px solid var(--separator); border-radius: var(--radius-sm);
+    cursor: pointer; margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn-save:active { opacity: 0.7; transform: scale(0.98); }
+
+  #capture-area {
+    background: var(--bg); padding: 24px 16px 20px;
+    background-image: radial-gradient(ellipse at 50% 0%, #c9a84c0d 0%, transparent 60%);
+  }
+
+  .capture-header { text-align: center; margin-bottom: 18px; }
+
+  .capture-logo {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: linear-gradient(135deg, #c9a84c, #f5e0a0, #c9a84c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: #0a0a0a;
+    margin: 0 auto 10px; box-shadow: 0 3px 16px #c9a84c44;
+  }
+
+  .capture-title {
+    font-size: 17px; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 2px;
+  }
+
+  .capture-sub { font-size: 12px; color: var(--text2); }
+
+  .capture-divider {
+    width: 40px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 10px auto 16px;
+  }
+
+  .btn-back {
+    display: flex; align-items: center; gap: 4px; background: none; border: none;
+    color: var(--gold2); font-size: 16px; font-family: 'Sarabun', sans-serif;
+    font-weight: 600; cursor: pointer; padding: 10px 4px; margin: 10px 16px 0;
+  }
+
+  .btn-back:active { opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<!-- INPUT PAGE -->
+<div id="input-page">
+  <div class="header">
+    <div class="logo-wrap"><div class="logo-box">APA</div></div>
+    <div class="header-tag">ผ่อนสบาย · ไม่ต้องมีบัตร</div>
+    <div class="header-title">เรทผ่อนร้านแอปเปิ้ลอาร์ม</div>
+    <div class="header-sub">เพชรบุรี · 096-557-2230</div>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="input-section">
+      <div class="input-label">ราคาขายสด (บาท)</div>
+      <div class="input-wrap">
+        <span class="input-prefix">฿</span>
+        <input class="price-input" id="price-input" type="number" inputmode="numeric" placeholder="เช่น 19,900" min="0"/>
+      </div>
+
+      <div class="down-label">เงินดาวน์ (%)</div>
+      <div class="down-scroll" id="down-chips"></div>
+
+      <button class="btn-calc" id="btn-calc" onclick="calculate()">
+        <span id="btn-text">คำนวณสินเชื่อ</span>
+        <div class="loader" id="loader"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="result-page" style="display:none; width:100%;">
+  <button class="btn-back" onclick="goBack()">‹ คำนวณใหม่</button>
+
+  <div id="result-section">
+    <div id="capture-area">
+      <div class="capture-header">
+        <div class="capture-logo">APA</div>
+        <div class="capture-title">ร้านแอปเปิ้ลอาร์ม เพชรบุรี</div>
+        <div class="capture-sub">096-557-2230 · Line: Phuree_1212</div>
+        <div class="capture-divider"></div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-row">
+          <span class="summary-label">ราคาขายสด</span>
+          <span class="summary-value" id="r-price">-</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label" id="r-down-label">เงินดาวน์ (25%)</span>
+          <span class="summary-value gold-val" id="r-down">-</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">ยอดจัดไฟแนนซ์</span>
+          <span class="summary-value" id="r-finance">-</span>
+        </div>
+      </div>
+
+      <div class="section-header">ตารางผ่อนชำระ</div>
+      <div class="table-card">
+        <div class="table-head">
+          <div class="th">งวด</div>
+          <div class="th">ผ่อน / เดือน</div>
+        </div>
+        <div id="table-body"></div>
+      </div>
+    </div>
+
+    <div style="padding: 0 16px 0;">
+      <button class="btn-save" onclick="saveImage()">⬇️ บันทึกรูปภาพ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MULTIPLIERS = { 3: 0.50993, 6: 0.32166, 8: 0.24993, 10: 0.20772, 12: 0.18026 };
+  function fmt(n) { return '฿' + Math.round(n).toLocaleString('th-TH'); }
+  function roundTo10(n) { return Math.round(n / 10) * 10; }
+
+  let selectedDown = 25;
+  const chipsEl = document.getElementById('down-chips');
+  for (let p = 15; p <= 50; p += 5) {
+    const btn = document.createElement('button');
+    btn.className = 'down-chip' + (p === 25 ? ' active' : '');
+    btn.textContent = p + '%';
+    btn.onclick = () => {
+      selectedDown = p;
+      document.querySelectorAll('.down-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    };
+    chipsEl.appendChild(btn);
+  }
+
+  function calculate() {
+    const raw = parseFloat(document.getElementById('price-input').value);
+    if (!raw || raw <= 0) { alert('กรุณากรอกราคาสินค้าก่อนนะครับ'); return; }
+
+    document.getElementById('btn-text').textContent = '';
+    document.getElementById('loader').style.display = 'block';
+    document.getElementById('btn-calc').disabled = true;
+
+    setTimeout(() => {
+      const down    = Math.round(raw * selectedDown / 100);
+      const finance = raw - down;
+
+      document.getElementById('r-price').textContent = fmt(raw);
+      document.getElementById('r-down').textContent  = fmt(down);
+      document.getElementById('r-down-label').textContent = `เงินดาวน์ (${selectedDown}%)`;
+      document.getElementById('r-finance').textContent  = fmt(finance);
+
+      let html = '';
+      [3, 6, 8, 10, 12].forEach(m => {
+        const payment = roundTo10(finance * MULTIPLIERS[m]);
+        html += `<div class="table-row">
+          <div class="td"><span class="td-month">${m}<span> เดือน</span></span></div>
+          <div class="td"><span class="td-payment">${payment.toLocaleString('th-TH')}</span></div>
+        </div>`;
+      });
+      document.getElementById('table-body').innerHTML = html;
+
+      document.getElementById('input-page').style.display  = 'none';
+      document.getElementById('result-page').style.display = 'block';
+      document.getElementById('result-section').style.display = 'block';
+
+      document.getElementById('btn-text').textContent = 'คำนวณสินเชื่อ';
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('btn-calc').disabled = false;
+    }, 800);
+  }
+
+  function goBack() {
+    document.getElementById('result-page').style.display = 'none';
+    document.getElementById('input-page').style.display  = 'block';
+  }
+
+  function saveImage() {
+    const el = document.getElementById('capture-area');
+    html2canvas(el, { backgroundColor: '#0a0a0a', scale: 3, useCORS: true, logging: false })
+      .then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'applearm-finance.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+  }
+
+  document.getElementById('price-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') calculate();
+  });
+</script>
+</body>
+</html>
